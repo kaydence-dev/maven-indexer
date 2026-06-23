@@ -29,11 +29,11 @@ import org.apache.maven.index.artifact.M2GavCalculator;
 import org.apache.maven.index.context.IndexingContext;
 import org.apache.maven.index.context.UnsupportedExistingLuceneIndexException;
 import org.codehaus.plexus.util.FileUtils;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class Nexus3293TimestampSnapshotTest extends AbstractIndexCreatorHelper {
+class Nexus3293TimestampSnapshotTest extends AbstractIndexCreatorHelper {
     private IndexingContext context;
 
     private NexusIndexer prepare() throws Exception, IOException, UnsupportedExistingLuceneIndexException {
@@ -59,7 +59,7 @@ public class Nexus3293TimestampSnapshotTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void test_nexus_3293_releaseJar() throws Exception {
+    protected void test_nexus_3293_releaseJar() throws Exception {
         NexusIndexer indexer = prepare();
 
         File artifact = new File(getBasedir(), "src/test/nexus-3293/aopalliance/aopalliance/1.0/aopalliance-1.0jar");
@@ -87,7 +87,7 @@ public class Nexus3293TimestampSnapshotTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void test_nexus_3293_indexTimestampedSnapshotJar() throws Exception {
+    protected void test_nexus_3293_indexTimestampedSnapshotJar() throws Exception {
         NexusIndexer indexer = prepare();
 
         File artifact = new File(
@@ -121,7 +121,7 @@ public class Nexus3293TimestampSnapshotTest extends AbstractIndexCreatorHelper {
 
         FlatSearchResponse response = indexer.searchFlat(request);
         Set<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 1, r.size());
+        assertEquals(1, r.size(), r.toString());
 
         ArtifactInfo ai = r.iterator().next();
 

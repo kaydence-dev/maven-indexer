@@ -42,14 +42,14 @@ import org.apache.maven.index.packer.IndexPackingRequest;
 import org.apache.maven.index.updater.DefaultIndexUpdater;
 import org.apache.maven.index.updater.IndexUpdateRequest;
 import org.apache.maven.index.updater.IndexUpdater;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
+class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
     @Override
     protected void prepareNexusIndexer(NexusIndexer nexusIndexer) throws Exception {
         context = nexusIndexer.addIndexingContext("test-default", "test", repo, indexDir, null, null, DEFAULT_CREATORS);
@@ -62,7 +62,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
     }
 
     @Test
-    public void testPlugin() throws Exception {
+    protected void testPlugin() throws Exception {
         Query query = new BooleanQuery.Builder()
                 .add(new TermQuery(new Term(ArtifactInfo.PACKAGING, "maven-plugin")), Occur.MUST)
                 .add(new PrefixQuery(new Term(ArtifactInfo.GROUP_ID, "org.apache.maven.plugins")), Occur.FILTER)
@@ -72,7 +72,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
 
         Collection<ArtifactInfo> r = response.getResults();
 
-        assertEquals(r.toString(), 1, r.size());
+        assertEquals(1, r.size(), r.toString());
 
         ArtifactInfo ai = r.iterator().next();
 
@@ -99,15 +99,15 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
     }
 
     @Test
-    public void testPluginPackaging() throws Exception {
+    protected void testPluginPackaging() throws Exception {
         Query query = new TermQuery(new Term(ArtifactInfo.PACKAGING, "maven-plugin"));
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(query));
         // repo contains 3 artifacts with packaging "maven-plugin", but one of the is actually an archetype!
-        assertEquals(response.getResults().toString(), 2, response.getTotalHits());
+        assertEquals(2, response.getTotalHits(), response.getResults().toString());
     }
 
     @Test
-    public void testSearchArchetypes() throws Exception {
+    protected void testSearchArchetypes() throws Exception {
         Query q = new TermQuery(new Term(ArtifactInfo.PACKAGING, "maven-archetype"));
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(q));
         Collection<ArtifactInfo> r = response.getResults();
@@ -142,7 +142,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
     }
 
     @Test
-    public void testIndexTimestamp() throws Exception {
+    protected void testIndexTimestamp() throws Exception {
         final File targetDir = Files.createTempDirectory("testIndexTimestamp").toFile();
         targetDir.deleteOnExit();
 
@@ -219,7 +219,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
     }
 
     @Test
-    public void testArchetype() throws Exception {
+    protected void testArchetype() throws Exception {
         Query query = new BooleanQuery.Builder()
                 .add(new TermQuery(new Term(ArtifactInfo.PACKAGING, "maven-archetype")), Occur.MUST)
                 .add(new PrefixQuery(new Term(ArtifactInfo.GROUP_ID, "proptest")), Occur.FILTER)
@@ -229,18 +229,18 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
 
         Collection<ArtifactInfo> r = response.getResults();
 
-        assertEquals(r.toString(), 1, r.size());
+        assertEquals(1, r.size(), r.toString());
     }
 
     @Test
-    public void testArchetypePackaging() throws Exception {
+    protected void testArchetypePackaging() throws Exception {
         Query query = new TermQuery(new Term(ArtifactInfo.PACKAGING, "maven-archetype"));
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(query));
-        assertEquals(response.getResults().toString(), 4, response.getTotalHits());
+        assertEquals(4, response.getTotalHits(), response.getResults().toString());
     }
 
     @Test
-    public void testBrokenJar() throws Exception {
+    protected void testBrokenJar() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.ARTIFACT_ID, "brokenjar", SearchType.SCORED);
 
         FlatSearchRequest searchRequest = new FlatSearchRequest(q);
@@ -249,7 +249,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
 
         Set<ArtifactInfo> r = response.getResults();
 
-        assertEquals(r.toString(), 1, r.size());
+        assertEquals(1, r.size(), r.toString());
 
         ArtifactInfo ai = r.iterator().next();
 
@@ -260,7 +260,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
     }
 
     @Test
-    public void testMissingPom() throws Exception {
+    protected void testMissingPom() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.ARTIFACT_ID, "missingpom", SearchType.SCORED);
 
         FlatSearchRequest searchRequest = new FlatSearchRequest(q);
@@ -269,7 +269,7 @@ public class DefaultIndexNexusIndexerTest extends MinimalIndexNexusIndexerTest {
 
         Set<ArtifactInfo> r = response.getResults();
 
-        assertEquals(r.toString(), 1, r.size());
+        assertEquals(1, r.size(), r.toString());
 
         ArtifactInfo ai = r.iterator().next();
 

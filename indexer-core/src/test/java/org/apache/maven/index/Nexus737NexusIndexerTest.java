@@ -24,12 +24,12 @@ import org.apache.lucene.document.Document;
 import org.apache.lucene.index.IndexReader;
 import org.apache.lucene.index.MultiBits;
 import org.apache.lucene.util.Bits;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /** http://issues.sonatype.org/browse/NEXUS-737 */
-public class Nexus737NexusIndexerTest extends AbstractNexusIndexerTest {
+class Nexus737NexusIndexerTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/nexus-658");
 
     @Override
@@ -40,7 +40,7 @@ public class Nexus737NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testValidateUINFOs() throws Exception {
+    protected void testValidateUINFOs() throws Exception {
         IndexReader reader = context.acquireIndexSearcher().getIndexReader();
         Bits liveDocs = MultiBits.getLiveDocs(reader);
 

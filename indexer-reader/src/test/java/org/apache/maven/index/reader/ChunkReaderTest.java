@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.maven.index.reader.Record.Type;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -35,9 +35,9 @@ import static org.hamcrest.core.IsEqual.equalTo;
 /**
  * UT for {@link ChunkReader}
  */
-public class ChunkReaderTest extends TestSupport {
+class ChunkReaderTest extends TestSupport {
     @Test
-    public void simple() throws IOException {
+    protected void simple() throws IOException {
         try (WritableResourceHandler handler = testResourceHandler("simple");
                 ChunkReader chunkReader = new ChunkReader(
                         "full",
@@ -52,7 +52,7 @@ public class ChunkReaderTest extends TestSupport {
     }
 
     @Test
-    public void roundtrip() throws IOException {
+    protected void roundtrip() throws IOException {
         final Date published;
         Path tempChunkFile = createTempFile("nexus-maven-repository-index.gz");
         {

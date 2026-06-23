@@ -25,3 +25,6 @@ nb-configuration.xml
 .svn/
 bin/
 .DS_Store
+
+# graphify knowledge graph (kaydence tooling)
+graphify-out/

@@ -26,8 +26,10 @@ import org.apache.lucene.search.PrefixQuery;
 import org.apache.lucene.store.ByteBuffersDirectory;
 import org.apache.lucene.store.Directory;
 import org.apache.maven.index.context.IndexingContext;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public abstract class AbstractNexusIndexerTest extends AbstractIndexCreatorHelper {
     protected NexusIndexer nexusIndexer;
@@ -37,6 +39,7 @@ public abstract class AbstractNexusIndexerTest extends AbstractIndexCreatorHelpe
     protected IndexingContext context;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         //        indexDir = new SimpleFSDirectory(new File("/tmp/nexus-test"));
         super.setUp();
@@ -46,6 +49,7 @@ public abstract class AbstractNexusIndexerTest extends AbstractIndexCreatorHelpe
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         unprepareNexusIndexer(nexusIndexer);
         super.tearDown();
@@ -73,6 +77,6 @@ public abstract class AbstractNexusIndexerTest extends AbstractIndexCreatorHelpe
 
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(pq, context));
         Collection<ArtifactInfo> artifacts = response.getResults();
-        assertEquals(artifacts.toString(), expected, artifacts.size());
+        assertEquals(expected, artifacts.size(), artifacts.toString());
     }
 }

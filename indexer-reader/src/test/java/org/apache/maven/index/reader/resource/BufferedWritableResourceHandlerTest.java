@@ -27,16 +27,16 @@ import org.apache.maven.index.reader.WritableResourceHandler;
 import org.apache.maven.index.reader.WritableResourceHandler.WritableResource;
 import org.jmock.Expectations;
 import org.jmock.Mockery;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class BufferedWritableResourceHandlerTest {
+class BufferedWritableResourceHandlerTest {
     private Mockery context = new Mockery();
 
     @Test
-    public void locate() throws IOException {
+    protected void locate() throws IOException {
         final WritableResource writableResource = context.mock(WritableResource.class);
         final WritableResourceHandler writableResourceHandler = context.mock(WritableResourceHandler.class);
         final ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -61,7 +61,7 @@ public class BufferedWritableResourceHandlerTest {
     }
 
     @Test
-    public void close() throws IOException {
+    protected void close() throws IOException {
         final WritableResourceHandler writableResourceHandler = context.mock(WritableResourceHandler.class);
         context.checking(new Expectations() {
             {

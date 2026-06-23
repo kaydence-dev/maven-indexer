@@ -27,11 +27,11 @@ import org.apache.maven.index.NexusIndexer;
 import org.apache.maven.index.artifact.ArtifactPackagingMapper;
 import org.apache.maven.index.artifact.Gav;
 import org.apache.maven.index.artifact.M2GavCalculator;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class ArtifactLocatorTest extends AbstractNexusIndexerTest {
+class ArtifactLocatorTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/repo");
 
     private ArtifactContextProducer artifactContextProducer;
@@ -50,18 +50,18 @@ public class ArtifactLocatorTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testContextProducer() {
+    protected void testContextProducer() {
         final File pomFile =
                 getTestFile("src/test/repo/ch/marcus-schulte/maven/hivedoc-plugin/1.0.0/hivedoc-plugin-1.0.0.pom");
 
         final ArtifactContext ac = artifactContextProducer.getArtifactContext(context, pomFile);
 
-        assertTrue("Artifact file was not found!", ac.getArtifact() != null);
-        assertTrue("Artifact file was not found!", ac.getArtifact().exists());
+        assertTrue(ac.getArtifact() != null, "Artifact file was not found!");
+        assertTrue(ac.getArtifact().exists(), "Artifact file was not found!");
     }
 
     @Test
-    public void testArtifactLocator() {
+    protected void testArtifactLocator() {
         ArtifactLocator al = new ArtifactLocator(artifactPackagingMapper);
 
         final M2GavCalculator gavCalculator = new M2GavCalculator();
@@ -74,7 +74,7 @@ public class ArtifactLocatorTest extends AbstractNexusIndexerTest {
 
         File artifactFile = al.locate(pomFile, gavCalculator, gav);
 
-        assertTrue("Artifact file was not located!", artifactFile != null);
-        assertTrue("Artifact file was not located!", artifactFile.exists());
+        assertTrue(artifactFile != null, "Artifact file was not located!");
+        assertTrue(artifactFile.exists(), "Artifact file was not located!");
     }
 }

@@ -25,18 +25,18 @@ import org.apache.lucene.store.ByteBuffersDirectory;
 import org.apache.lucene.store.Lock;
 import org.apache.lucene.store.LockObtainFailedException;
 import org.apache.lucene.store.SingleInstanceLockFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  *
  * @author Tomas Zezula
  */
-public class TrackingLockFactoryTest {
+class TrackingLockFactoryTest {
 
     @Test
-    public void testLockUnlock() throws IOException {
+    protected void testLockUnlock() throws IOException {
         final TrackingLockFactory lf = new TrackingLockFactory(new SingleInstanceLockFactory());
         final ByteBuffersDirectory ram = new ByteBuffersDirectory(lf);
         final Lock foo = ram.obtainLock("foo");
@@ -47,7 +47,7 @@ public class TrackingLockFactoryTest {
     }
 
     @Test
-    public void testLockLocked() throws IOException {
+    protected void testLockLocked() throws IOException {
         final TrackingLockFactory lf = new TrackingLockFactory(new SingleInstanceLockFactory());
         final ByteBuffersDirectory ram = new ByteBuffersDirectory(lf);
         final Lock foo = ram.obtainLock("foo");
@@ -65,7 +65,7 @@ public class TrackingLockFactoryTest {
     }
 
     @Test
-    public void testEmmittedLocks() throws IOException {
+    protected void testEmmittedLocks() throws IOException {
         final TrackingLockFactory lf = new TrackingLockFactory(new SingleInstanceLockFactory());
         final ByteBuffersDirectory ram = new ByteBuffersDirectory(lf);
         final Lock l1 = ram.obtainLock("l1");

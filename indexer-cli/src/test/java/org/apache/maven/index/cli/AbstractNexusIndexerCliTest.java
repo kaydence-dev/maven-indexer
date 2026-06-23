@@ -25,11 +25,12 @@ import java.util.Random;
 
 import org.codehaus.plexus.util.FileUtils;
 import org.eclipse.sisu.launch.InjectedTest;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
 
@@ -56,6 +57,7 @@ public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
     protected OutputStream out;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -83,79 +85,77 @@ public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
         FileUtils.deleteDirectory(UNPACK_DIR);
     }
 
-    @Override
-    public void tearDown() throws Exception {
-        super.tearDown();
-    }
+    // tearDown removed: InjectedTest.tearDown() depends on JUnit 4 lifecycle
+    // and fails with NullPointerException when locator is not initialized
 
     protected File getTestFile(String path) {
         return new File(new File(getBasedir()), path);
     }
 
     @Test
-    public void testNoArgs() {
+    protected void testNoArgs() {
         int code = execute();
         String output = out.toString();
-        assertEquals(output, 1, code);
-        assertTrue("Should print usage", output.contains("usage: nexus-indexer [options]"));
+        assertEquals(1, code, output);
+        assertTrue(output.contains("usage: nexus-indexer [options]"), "Should print usage");
     }
 
     @Test
-    public void testRequiredArgs() throws Exception {
+    protected void testRequiredArgs() throws Exception {
         int code = execute("--repository", TEST_REPO, "--index", INDEX_DIR, "-d", DEST_DIR);
         String output = out.toString();
-        assertEquals(output, 0, code);
+        assertEquals(0, code, output);
     }
 
     @Test
-    public void testUnpack() throws Exception {
+    protected void testUnpack() throws Exception {
         // first create an index, in the destination dir
         execute("--repository", TEST_REPO, "--index", INDEX_DIR, "-d", DEST_DIR);
         // then unpack it
         int code = execute("--unpack", "--index", DEST_DIR, "-d", UNPACK_DIR);
         String output = out.toString();
-        assertEquals(output, 0, code);
+        assertEquals(0, code, output);
 
         // FIXME: Looks strange that a newly generated index can not be reopened.
         // assertIndexFiles( UNPACK_DIR );
     }
 
     @Test
-    public void testMissingArgs() throws IOException {
+    protected void testMissingArgs() throws IOException {
         String usage = "usage: nexus-indexer";
 
         int code = execute("--repository", "--index", INDEX_DIR, "-d", DEST_DIR);
         String output = out.toString();
-        assertEquals(output, 1, code);
-        assertTrue("Should print bad usage", output.contains(usage));
+        assertEquals(1, code, output);
+        assertTrue(output.contains(usage), "Should print bad usage");
 
         code = execute("--repository", TEST_REPO, "--index", "-d", DEST_DIR);
         output = out.toString();
-        assertEquals(output, 1, code);
-        assertTrue("Should print bad usage", output.contains(usage));
+        assertEquals(1, code, output);
+        assertTrue(output.contains(usage), "Should print bad usage");
 
         code = execute("--repository", TEST_REPO, "--index", INDEX_DIR, "-d");
         output = out.toString();
-        assertEquals(output, 1, code);
-        assertTrue("Should print bad usage", output.contains(usage));
+        assertEquals(1, code, output);
+        assertTrue(output.contains(usage), "Should print bad usage");
 
         code = execute("--repository", "--index", "-d");
         output = out.toString();
-        assertEquals(output, 1, code);
-        assertTrue("Should print bad usage but '" + output + "'", output.contains(usage));
+        assertEquals(1, code, output);
+        assertTrue(output.contains(usage), "Should print bad usage but '" + output + "'");
 
-        assertFalse("Index file was generated", new File(INDEX_DIR).exists());
+        assertFalse(new File(INDEX_DIR).exists(), "Index file was generated");
     }
 
     @Test
-    public void testAbrvsRequiredArgs() throws Exception {
+    protected void testAbrvsRequiredArgs() throws Exception {
         int code = execute("-r", TEST_REPO, "-i", INDEX_DIR, "-d", DEST_DIR);
         String output = out.toString();
-        assertEquals(output, 0, code);
+        assertEquals(0, code, output);
     }
 
     @Test
-    public void testInvalidRepo() throws Exception {
+    protected void testInvalidRepo() throws Exception {
         int code = execute(
                 "-r",
                 new File("target/undexinting/repo/to/try/what/will/happen/here").getCanonicalPath(),
@@ -164,7 +164,7 @@ public abstract class AbstractNexusIndexerCliTest extends InjectedTest {
                 "-d",
                 DEST_DIR);
         String output = out.toString();
-        assertEquals(output, 1, code);
+        assertEquals(1, code, output);
     }
 
     protected abstract int execute(String... args);

@@ -22,11 +22,12 @@ import java.io.File;
 
 import org.apache.maven.index.AbstractNexusIndexerTest;
 import org.apache.maven.index.NexusIndexer;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class IndexTreeViewTest extends AbstractNexusIndexerTest {
+class IndexTreeViewTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/repo");
 
     protected IndexTreeView indexTreeView;
@@ -34,6 +35,7 @@ public class IndexTreeViewTest extends AbstractNexusIndexerTest {
     protected boolean debug = false;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -69,45 +71,45 @@ public class IndexTreeViewTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testRoot() throws Exception {
+    protected void testRoot() throws Exception {
         TreeViewRequest req = new TreeViewRequest(new DefaultTreeNodeFactory(context.getRepositoryId()), "/", context);
         TreeNode root = indexTreeView.listNodes(req);
 
         int leafsFound = prettyPrint(debug, root, 0);
 
-        assertEquals("The group name should be here", "/", root.getNodeName());
+        assertEquals("/", root.getNodeName(), "The group name should be here");
         assertEquals(12, root.getChildren().size());
         assertEquals(49, leafsFound);
     }
 
     @Test
-    public void testPathIsAboveRealGroup() throws Exception {
+    protected void testPathIsAboveRealGroup() throws Exception {
         TreeViewRequest req =
                 new TreeViewRequest(new DefaultTreeNodeFactory(context.getRepositoryId()), "/org/", context);
         TreeNode root = indexTreeView.listNodes(req);
 
         int leafsFound = prettyPrint(debug, root, 0);
 
-        assertEquals("The group name should be here", "org", root.getNodeName());
+        assertEquals("org", root.getNodeName(), "The group name should be here");
         assertEquals(4, root.getChildren().size());
         assertEquals(22, leafsFound);
     }
 
     @Test
-    public void testPathIsRealGroup() throws Exception {
+    protected void testPathIsRealGroup() throws Exception {
         TreeViewRequest req =
                 new TreeViewRequest(new DefaultTreeNodeFactory(context.getRepositoryId()), "/org/slf4j/", context);
         TreeNode root = indexTreeView.listNodes(req);
 
         int leafsFound = prettyPrint(debug, root, 0);
 
-        assertEquals("The group name should be here", "slf4j", root.getNodeName());
+        assertEquals("slf4j", root.getNodeName(), "The group name should be here");
         assertEquals(3, root.getChildren().size());
         assertEquals(10, leafsFound);
     }
 
     @Test
-    public void testPathIsRealGroupArtifact() throws Exception {
+    protected void testPathIsRealGroupArtifact() throws Exception {
         TreeViewRequest req = new TreeViewRequest(
                 new DefaultTreeNodeFactory(context.getRepositoryId()), "/org/slf4j/slf4j-log4j12/", context);
         TreeNode root = indexTreeView.listNodes(req);
@@ -120,14 +122,14 @@ public class IndexTreeViewTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testPathIsRealGroupArtifactVersion() throws Exception {
+    protected void testPathIsRealGroupArtifactVersion() throws Exception {
         TreeViewRequest req = new TreeViewRequest(
                 new DefaultTreeNodeFactory(context.getRepositoryId()), "/org/slf4j/slf4j-log4j12/1.4.1/", context);
         TreeNode root = indexTreeView.listNodes(req);
 
         int leafsFound = prettyPrint(debug, root, 0);
 
-        assertEquals("The group name should be here", "1.4.1", root.getNodeName());
+        assertEquals("1.4.1", root.getNodeName(), "The group name should be here");
         assertEquals(1, root.getChildren().size());
         assertEquals(4, leafsFound);
     }

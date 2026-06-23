@@ -21,11 +21,11 @@ package org.apache.maven.index.artifact;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class M1GavCalculatorTest {
+class M1GavCalculatorTest {
     private M1GavCalculator gavCalculator = new M1GavCalculator();
 
     private SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd.HHmmss");
@@ -39,7 +39,7 @@ public class M1GavCalculatorTest {
     }
 
     @Test
-    public void testGav() throws Exception {
+    protected void testGav() throws Exception {
         Gav gav = gavCalculator.pathToGav("/org.jruby/javadocs/jruby-1.0RC1-SNAPSHOT-javadoc.jar");
 
         assertEquals("org.jruby", gav.getGroupId());
@@ -242,7 +242,7 @@ public class M1GavCalculatorTest {
     }
 
     @Test
-    public void testNEXUS1336() throws Exception {
+    protected void testNEXUS1336() throws Exception {
         Gav gav = gavCalculator.pathToGav("/castor/ejbs/castor-ejb-1.0.7-SNAPSHOT-client.jar");
 
         assertEquals("castor", gav.getGroupId());
@@ -317,7 +317,7 @@ public class M1GavCalculatorTest {
     }
 
     @Test
-    public void testGavExtreme() throws Exception {
+    protected void testGavExtreme() throws Exception {
         Gav gav = gavCalculator.pathToGav("/");
         assertEquals(null, gav);
 

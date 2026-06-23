@@ -21,10 +21,9 @@ package org.apache.maven.search.backend.remoterepository.internal;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Stream;
 
 import org.apache.maven.search.api.MAVEN;
 import org.apache.maven.search.api.Record;
@@ -35,33 +34,26 @@ import org.apache.maven.search.api.request.Query;
 import org.apache.maven.search.backend.remoterepository.RemoteRepositorySearchBackend;
 import org.apache.maven.search.backend.remoterepository.RemoteRepositorySearchBackendFactory;
 import org.apache.maven.search.backend.remoterepository.RemoteRepositorySearchResponse;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.notNullValue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * UT for 2 backends: Maven Central and RAO releases. This tests make use of the fact that RAO is used as "staging"
  * area for Maven Central, hence RAO releases contains everything that was staged and synced to Maven Central.
  */
-@RunWith(Parameterized.class)
-public class RemoteRepositorySearchBackendImplTest {
+class RemoteRepositorySearchBackendImplTest {
 
-    @Parameterized.Parameters
-    public static Collection<Object> data() {
-        return Arrays.asList(
-                RemoteRepositorySearchBackendFactory.createDefaultMavenCentral(),
-                RemoteRepositorySearchBackendFactory.createDefaultRAOReleases());
-    }
-
-    private final RemoteRepositorySearchBackend backend;
-
-    public RemoteRepositorySearchBackendImplTest(RemoteRepositorySearchBackend backend) {
-        this.backend = backend;
+    static Stream<Arguments> data() {
+        return Stream.of(
+                Arguments.of(RemoteRepositorySearchBackendFactory.createDefaultMavenCentral()),
+                Arguments.of(RemoteRepositorySearchBackendFactory.createDefaultRAOReleases()));
     }
 
     private void dumpSingle(AtomicInteger counter, List<Record> page) {
@@ -100,7 +92,8 @@ public class RemoteRepositorySearchBackendImplTest {
         }
     }
 
-    private void dumpPage(RemoteRepositorySearchResponse searchResponse) throws IOException {
+    private void dumpPage(RemoteRepositorySearchBackend backend, RemoteRepositorySearchResponse searchResponse)
+            throws IOException {
         AtomicInteger counter = new AtomicInteger(0);
         System.out.println(
                 "QUERY: " + searchResponse.getSearchRequest().getQuery().toString());
@@ -119,16 +112,20 @@ public class RemoteRepositorySearchBackendImplTest {
         System.out.println();
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void smoke() throws IOException {
-        SearchRequest searchRequest = new SearchRequest(Query.query("smoke"));
-        RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
-        System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void smoke(RemoteRepositorySearchBackend backend) throws IOException {
+        assertThrows(IllegalArgumentException.class, () -> {
+            SearchRequest searchRequest = new SearchRequest(Query.query("smoke"));
+            RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
+            System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
+            dumpPage(backend, searchResponse);
+        });
     }
 
-    @Test
-    public void notFound404Response() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void notFound404Response(RemoteRepositorySearchBackend backend) throws IOException {
         // LIST GAs
         SearchRequest searchRequest =
                 new SearchRequest(FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.cstamas.no-such-thing"));
@@ -137,19 +134,21 @@ public class RemoteRepositorySearchBackendImplTest {
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
     }
 
-    @Test
-    public void g() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void g(RemoteRepositorySearchBackend backend) throws IOException {
         // LIST GAs
         SearchRequest searchRequest =
                 new SearchRequest(FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"));
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), greaterThan(0));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void ga() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void ga(RemoteRepositorySearchBackend backend) throws IOException {
         // LIST GAVs
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
@@ -157,11 +156,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), greaterThan(0));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gav() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gav(RemoteRepositorySearchBackend backend) throws IOException {
         // LIST GAVCEs
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
@@ -170,11 +170,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(5));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gave() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gave(RemoteRepositorySearchBackend backend) throws IOException {
         // LIST GAVCEs
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
@@ -185,11 +186,12 @@ public class RemoteRepositorySearchBackendImplTest {
         assertThat(searchResponse.getTotalHits(), equalTo(1));
         assertThat(searchResponse.getPage().get(0).getLastUpdated(), notNullValue());
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gavWithTarGz() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gavWithTarGz(RemoteRepositorySearchBackend backend) throws IOException {
         // LIST GAVCEs
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven"),
@@ -198,11 +200,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(8));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gavce() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gavce(RemoteRepositorySearchBackend backend) throws IOException {
         // EXISTENCE check: total hits != 0 => exists, total hits == 0 => not exists
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
@@ -212,11 +215,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(1));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gavcesha1RightChecksum() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gavcesha1RightChecksum(RemoteRepositorySearchBackend backend) throws IOException {
         // validity check: total hits != 0 => valid, total hits == 0 => invalid
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
@@ -227,11 +231,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(1));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gavcesha1WrongChecksum() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gavcesha1WrongChecksum(RemoteRepositorySearchBackend backend) throws IOException {
         // validity check: total hits != 0 => valid, total hits == 0 => invalid
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
@@ -242,11 +247,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(0));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gavcesha1WClassifierRightChecksum() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gavcesha1WClassifierRightChecksum(RemoteRepositorySearchBackend backend) throws IOException {
         // validity check: total hits != 0 => valid, total hits == 0 => invalid
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven"),
@@ -258,11 +264,12 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(1));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test
-    public void gavcesha1WClassifierWrongChecksum() throws IOException {
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void gavcesha1WClassifierWrongChecksum(RemoteRepositorySearchBackend backend) throws IOException {
         // validity check: total hits != 0 => valid, total hits == 0 => invalid
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven"),
@@ -274,33 +281,42 @@ public class RemoteRepositorySearchBackendImplTest {
         RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
         assertThat(searchResponse.getTotalHits(), equalTo(0));
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+        dumpPage(backend, searchResponse);
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void sha1() throws IOException {
-        SearchRequest searchRequest =
-                new SearchRequest(FieldQuery.fieldQuery(MAVEN.SHA1, "8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12"));
-        RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
-        System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void sha1(RemoteRepositorySearchBackend backend) throws IOException {
+        assertThrows(IllegalArgumentException.class, () -> {
+            SearchRequest searchRequest =
+                    new SearchRequest(FieldQuery.fieldQuery(MAVEN.SHA1, "8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12"));
+            RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
+            System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
+            dumpPage(backend, searchResponse);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void cn() throws IOException {
-        SearchRequest searchRequest =
-                new SearchRequest(FieldQuery.fieldQuery(MAVEN.CLASS_NAME, "MavenRepositorySystem"));
-        RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
-        System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void cn(RemoteRepositorySearchBackend backend) throws IOException {
+        assertThrows(IllegalArgumentException.class, () -> {
+            SearchRequest searchRequest =
+                    new SearchRequest(FieldQuery.fieldQuery(MAVEN.CLASS_NAME, "MavenRepositorySystem"));
+            RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
+            System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
+            dumpPage(backend, searchResponse);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void fqcn() throws IOException {
-        SearchRequest searchRequest = new SearchRequest(
-                FieldQuery.fieldQuery(MAVEN.FQ_CLASS_NAME, "org.apache.maven.bridge.MavenRepositorySystem"));
-        RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
-        System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
-        dumpPage(searchResponse);
+    @ParameterizedTest
+    @MethodSource("data")
+    protected void fqcn(RemoteRepositorySearchBackend backend) throws IOException {
+        assertThrows(IllegalArgumentException.class, () -> {
+            SearchRequest searchRequest = new SearchRequest(
+                    FieldQuery.fieldQuery(MAVEN.FQ_CLASS_NAME, "org.apache.maven.bridge.MavenRepositorySystem"));
+            RemoteRepositorySearchResponse searchResponse = backend.search(searchRequest);
+            System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
+            dumpPage(backend, searchResponse);
+        });
     }
 }

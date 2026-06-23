@@ -22,6 +22,8 @@ import java.io.File;
 import java.util.Collections;
 
 import org.apache.maven.index.context.IndexingContext;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
 public class Nexus1911IncrementalMergedCtxTest extends Nexus1911IncrementalTest {
     IndexingContext member;
@@ -29,6 +31,7 @@ public class Nexus1911IncrementalMergedCtxTest extends Nexus1911IncrementalTest 
     File indexMergedDir;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -42,6 +45,7 @@ public class Nexus1911IncrementalMergedCtxTest extends Nexus1911IncrementalTest 
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         indexer.removeIndexingContext(context, true);
 

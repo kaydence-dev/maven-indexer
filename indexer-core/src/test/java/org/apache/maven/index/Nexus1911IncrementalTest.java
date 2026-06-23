@@ -29,17 +29,19 @@ import org.apache.maven.index.context.IndexingContext;
 import org.apache.maven.index.packer.IndexPacker;
 import org.apache.maven.index.packer.IndexPackingRequest;
 import org.codehaus.plexus.util.FileUtils;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // FIXME - hardcoded assumptions in test that break with lucene 4, or bugs?
 // @Ignore("Segment merge may work differently in Lucene 4")
-public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
+class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     NexusIndexer indexer;
 
     IndexingContext context;
@@ -55,6 +57,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     File reposTargetDir;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -77,6 +80,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         indexer.removeIndexingContext(context, true);
         super.deleteDirectory(this.reposTargetDir);
@@ -86,7 +90,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void testNoIncremental() throws Exception {
+    protected void testNoIncremental() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         try {
             IndexPackingRequest request =
@@ -117,7 +121,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void test1Incremental() throws Exception {
+    protected void test1Incremental() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         try {
             IndexPackingRequest request =
@@ -151,7 +155,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void test2Incremental() throws Exception {
+    protected void test2Incremental() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         try {
             IndexPackingRequest request =
@@ -189,7 +193,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void test3Incremental() throws Exception {
+    protected void test3Incremental() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         try {
             IndexPackingRequest request =
@@ -229,7 +233,7 @@ public class Nexus1911IncrementalTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void testMaxChunks() throws Exception {
+    protected void testMaxChunks() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         try {
             IndexPackingRequest request =

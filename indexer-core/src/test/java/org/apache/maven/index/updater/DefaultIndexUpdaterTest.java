@@ -50,22 +50,22 @@ import org.jmock.Mockery;
 import org.jmock.api.Invocation;
 import org.jmock.lib.action.ReturnValueAction;
 import org.jmock.lib.action.VoidAction;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * @author Eugene Kuleshov
  */
-public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
+class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
 
     SimpleDateFormat df = new SimpleDateFormat("yyyyMMddHHmmss.SSS Z");
 
     @Test
-    public void testReplaceIndex() throws Exception {
+    protected void testReplaceIndex() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
 
@@ -74,7 +74,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
         FlatSearchResponse response1 = indexer.searchFlat(new FlatSearchRequest(q));
         Collection<ArtifactInfo> content1 = response1.getResults();
 
-        assertEquals(content1.toString(), 1, content1.size());
+        assertEquals(1, content1.size(), content1.toString());
 
         // updated index
 
@@ -91,7 +91,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
 
         FlatSearchResponse response2 = indexer.searchFlat(new FlatSearchRequest(q, tempContext));
         Collection<ArtifactInfo> tempContent = response2.getResults();
-        assertEquals(tempContent.toString(), 2, tempContent.size());
+        assertEquals(2, tempContent.size(), tempContent.toString());
 
         // RAMDirectory is closed with context, forcing timestamp update
         tempContext.updateTimestamp(true);
@@ -111,11 +111,11 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
 
         FlatSearchResponse response3 = indexer.searchFlat(new FlatSearchRequest(q));
         Collection<ArtifactInfo> content2 = response3.getResults();
-        assertEquals(content2.toString(), 2, content2.size());
+        assertEquals(2, content2.size(), content2.toString());
     }
 
     @Test
-    public void testMergeIndex() throws Exception {
+    protected void testMergeIndex() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
 
@@ -125,7 +125,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
             FlatSearchResponse response1 = indexer.searchFlat(new FlatSearchRequest(q));
             Collection<ArtifactInfo> content1 = response1.getResults();
 
-            assertEquals(content1.toString(), 1, content1.size());
+            assertEquals(1, content1.size(), content1.toString());
         }
 
         // updated index
@@ -148,7 +148,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
 
             FlatSearchResponse tempResponse = indexer.searchFlat(new FlatSearchRequest(q));
             Collection<ArtifactInfo> tempContent = tempResponse.getResults();
-            assertEquals(tempContent.toString(), 3, tempContent.size());
+            assertEquals(3, tempContent.size(), tempContent.toString());
 
             ByteBuffersDirectory tempDir2 = new ByteBuffersDirectory();
             for (String file : tempContext.getIndexDirectory().listAll()) {
@@ -161,12 +161,12 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
 
             FlatSearchResponse response2 = indexer.searchFlat(new FlatSearchRequest(q));
             Collection<ArtifactInfo> content2 = response2.getResults();
-            assertEquals(content2.toString(), 3, content2.size());
+            assertEquals(3, content2.size(), content2.toString());
         }
     }
 
     @Test
-    public void testMergeIndexDeletes() throws Exception {
+    protected void testMergeIndexDeletes() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
 
@@ -209,11 +209,11 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
         FlatSearchResponse response = indexer.searchFlat(new FlatSearchRequest(q));
         Collection<ArtifactInfo> content2 = response.getResults();
 
-        assertEquals(content2.toString(), 1, content2.size());
+        assertEquals(1, content2.size(), content2.toString());
     }
 
     @Test
-    public void testMergeSearch() throws Exception {
+    protected void testMergeSearch() throws Exception {
         File repo1 = new File(getBasedir(), "src/test/nexus-658");
         Directory indexDir1 = new ByteBuffersDirectory();
 
@@ -240,7 +240,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testMergeGroups() throws Exception {
+    protected void testMergeGroups() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
 
@@ -280,15 +280,15 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
 
         Set<String> rootGroups = context.getRootGroups();
 
-        assertEquals(rootGroups.toString(), 4, rootGroups.size());
+        assertEquals(4, rootGroups.size(), rootGroups.toString());
 
         Set<String> allGroups = context.getAllGroups();
 
-        assertEquals(allGroups.toString(), 5, allGroups.size());
+        assertEquals(5, allGroups.size(), allGroups.toString());
     }
 
     @Test
-    public void testNoIndexUpdate() throws Exception {
+    protected void testNoIndexUpdate() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -354,7 +354,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testFullIndexUpdate() throws Exception {
+    protected void testFullIndexUpdate() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -424,7 +424,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testIncrementalIndexUpdate() throws Exception {
+    protected void testIncrementalIndexUpdate() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -517,7 +517,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testIncrementalIndexUpdateNoCounter() throws Exception {
+    protected void testIncrementalIndexUpdateNoCounter() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -595,7 +595,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testIncrementalOnlyIndexUpdateNoCounter() throws Exception {
+    protected void testIncrementalOnlyIndexUpdateNoCounter() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -656,7 +656,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testIncrementalIndexUpdateNoUpdateNecessary() throws Exception {
+    protected void testIncrementalIndexUpdateNoUpdateNecessary() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -745,7 +745,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testUpdateForceFullUpdate() throws Exception {
+    protected void testUpdateForceFullUpdate() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -834,8 +834,8 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    @Ignore("Legacy format no longer supported with Lucene 4")
-    public void ignoreTestUpdateForceFullUpdateNoGZ() throws Exception {
+    @Disabled("Legacy format no longer supported with Lucene 4")
+    protected void ignoreTestUpdateForceFullUpdateNoGZ() throws Exception {
         Mockery mockery = new Mockery();
 
         final String indexUrl = repositoryUrl + ".index";
@@ -937,7 +937,7 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     private static class IndexDirectoryFileAction extends VoidAction {
         File file;
 
-        public IndexDirectoryFileAction(Properties properties, File basedir) throws Exception {
+        IndexDirectoryFileAction(Properties properties, File basedir) throws Exception {
             basedir.mkdirs();
 
             this.file = new File(basedir, IndexingContext.INDEX_UPDATER_PROPERTIES_FILE);
@@ -954,10 +954,10 @@ public class DefaultIndexUpdaterTest extends AbstractIndexUpdaterTest {
     }
 
     private void assertIndexUpdateSucceeded(IndexUpdateResult updateResult) {
-        assertTrue("Index update should have succeeded, but says it failed", updateResult.isSuccessful());
+        assertTrue(updateResult.isSuccessful(), "Index update should have succeeded, but says it failed");
     }
 
     private void assertIndexUpdateFailed(IndexUpdateResult updateResult) {
-        assertFalse("Index update should have failed, but says it succeeded", updateResult.isSuccessful());
+        assertFalse(updateResult.isSuccessful(), "Index update should have failed, but says it succeeded");
     }
 }
