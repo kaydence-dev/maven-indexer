@@ -254,8 +254,8 @@
       <version>1.1</version>
     </dependency>
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
       <version>3.8.2</version>
       <scope>test</scope>
     </dependency>

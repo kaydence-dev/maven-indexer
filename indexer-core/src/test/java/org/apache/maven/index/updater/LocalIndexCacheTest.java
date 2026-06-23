@@ -33,14 +33,16 @@ import org.apache.maven.index.context.UnsupportedExistingLuceneIndexException;
 import org.apache.maven.index.fs.Locker;
 import org.codehaus.plexus.util.FileUtils;
 import org.codehaus.plexus.util.IOUtil;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
+class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     private File remoteRepo;
 
     private File localCacheDir;
@@ -50,6 +52,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     private IndexingContext tempContext;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -67,6 +70,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         removeTempContext();
 
@@ -91,7 +95,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testBasic() throws Exception {
+    protected void testBasic() throws Exception {
         // create initial remote repo index
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
@@ -187,7 +191,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testForceIndexDownload() throws Exception {
+    protected void testForceIndexDownload() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
         packIndex(remoteRepo, context);
@@ -217,7 +221,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testInitialForcedFullDownload() throws Exception {
+    protected void testInitialForcedFullDownload() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
         packIndex(remoteRepo, context);
@@ -237,7 +241,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testFailedIndexDownload() throws Exception {
+    protected void testFailedIndexDownload() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
         packIndex(remoteRepo, context);
@@ -275,7 +279,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testCleanCacheDirectory() throws Exception {
+    protected void testCleanCacheDirectory() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
         packIndex(remoteRepo, context);
@@ -336,7 +340,7 @@ public class LocalIndexCacheTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testOffline() throws Exception {
+    protected void testOffline() throws Exception {
         indexer.addArtifactToIndex(
                 createArtifactContext(repositoryId, "commons-lang", "commons-lang", "2.2", null), context);
         packIndex(remoteRepo, context);

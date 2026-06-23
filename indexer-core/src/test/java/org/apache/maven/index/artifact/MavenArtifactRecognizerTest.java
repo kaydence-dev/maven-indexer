@@ -18,14 +18,14 @@
  */
 package org.apache.maven.index.artifact;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class MavenArtifactRecognizerTest {
+class MavenArtifactRecognizerTest {
 
     @Test
-    public void testIsPom() {
+    protected void testIsPom() {
         assertEquals(true, M2ArtifactRecognizer.isPom("aaa.pom"));
         assertEquals(true, M2ArtifactRecognizer.isPom("zxc-1-2-3.pom"));
         assertEquals(false, M2ArtifactRecognizer.isPom("aaa.jar"));
@@ -33,7 +33,7 @@ public class MavenArtifactRecognizerTest {
     }
 
     @Test
-    public void testIsSnapshot1() {
+    protected void testIsSnapshot1() {
         // NEXUS-3148
         assertEquals(true, M2ArtifactRecognizer.isSnapshot("/org/somewhere/aid/1.0SNAPSHOT/aid-1.0SNAPSHOT.jar"));
 
@@ -47,7 +47,7 @@ public class MavenArtifactRecognizerTest {
     }
 
     @Test
-    public void testIsSnapshot2() {
+    protected void testIsSnapshot2() {
         assertEquals(
                 true,
                 M2ArtifactRecognizer.isSnapshot(
@@ -59,7 +59,7 @@ public class MavenArtifactRecognizerTest {
     }
 
     @Test
-    public void testIsMetadata() {
+    protected void testIsMetadata() {
         assertEquals(true, M2ArtifactRecognizer.isMetadata("maven-metadata.xml"));
         assertEquals(false, M2ArtifactRecognizer.isMetadata("aven-metadata.xml"));
         assertEquals(false, M2ArtifactRecognizer.isMetadata("/javax/mail/mail/1.4/mail-1.4.jar"));

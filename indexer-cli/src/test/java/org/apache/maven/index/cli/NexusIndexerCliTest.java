@@ -27,13 +27,15 @@ import java.util.List;
 
 import org.apache.commons.cli.Option;
 import org.codehaus.plexus.util.FileUtils;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class NexusIndexerCliTest extends AbstractNexusIndexerCliTest {
+class NexusIndexerCliTest extends AbstractNexusIndexerCliTest {
 
     protected NexusIndexerCli cli;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -93,7 +95,7 @@ public class NexusIndexerCliTest extends AbstractNexusIndexerCliTest {
     }
 
     @Test
-    public void testOptionsAsHtml() throws IOException {
+    protected void testOptionsAsHtml() throws IOException {
         File options = getTestFile("target/test-classes/options.html");
         FileUtils.fileWrite(options, "UTF-8", getOptionsAsHtml());
     }

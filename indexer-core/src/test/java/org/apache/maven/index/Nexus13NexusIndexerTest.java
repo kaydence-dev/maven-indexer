@@ -39,14 +39,14 @@ import org.apache.maven.index.search.grouping.GAGrouping;
 import org.apache.maven.index.updater.DefaultIndexUpdater;
 import org.apache.maven.index.updater.IndexUpdateRequest;
 import org.apache.maven.index.updater.IndexUpdater;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** http://issues.sonatype.org/browse/NEXUS-13 */
-public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
+class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/nexus-13");
 
     @Override
@@ -56,14 +56,14 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchGroupedClasses() throws Exception {
+    protected void testSearchGroupedClasses() throws Exception {
         {
             Query q = nexusIndexer.constructQuery(MAVEN.CLASSNAMES, "cisco", SearchType.SCORED);
 
             GroupedSearchRequest request = new GroupedSearchRequest(q, new GAGrouping());
             GroupedSearchResponse response = nexusIndexer.searchGrouped(request);
             Map<String, ArtifactInfoGroup> r = response.getResults();
-            assertEquals(r.toString(), 4, r.size());
+            assertEquals(4, r.size(), r.toString());
 
             assertTrue(r.containsKey("cisco.infra.dft : dma.plugin.utils"));
             assertTrue(r.containsKey("cisco.infra.dft : dma.pom.enforcer"));
@@ -76,7 +76,7 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
             GroupedSearchRequest request = new GroupedSearchRequest(q, new GAGrouping());
             GroupedSearchResponse response = nexusIndexer.searchGrouped(request);
             Map<String, ArtifactInfoGroup> r = response.getResults();
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             assertTrue(r.containsKey("cisco.infra.dft : dma.plugin.utils"));
             assertEquals(
@@ -86,12 +86,12 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchArchetypes() throws Exception {
+    protected void testSearchArchetypes() throws Exception {
         Query q = new TermQuery(new Term(ArtifactInfo.PACKAGING, "maven-archetype"));
 
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(q));
         Collection<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 1, r.size());
+        assertEquals(1, r.size(), r.toString());
 
         ArtifactInfo ai = r.iterator().next();
         assertEquals("cisco.infra.dft", ai.getGroupId());
@@ -100,7 +100,7 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testIndexTimestamp() throws Exception {
+    protected void testIndexTimestamp() throws Exception {
         final File targetDir = Files.createTempDirectory("testIndexTimestamp").toFile();
         targetDir.deleteOnExit();
 
@@ -158,20 +158,20 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testRootGroups() throws Exception {
+    protected void testRootGroups() throws Exception {
         Set<String> rootGroups = context.getRootGroups();
-        assertEquals(rootGroups.toString(), 1, rootGroups.size());
+        assertEquals(1, rootGroups.size(), rootGroups.toString());
 
         assertGroup(10, "cisco", context);
     }
 
     @Test
-    public void testSearchFlat() throws Exception {
+    protected void testSearchFlat() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.GROUP_ID, "cisco.infra", SearchType.SCORED);
 
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(q));
         Collection<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 10, r.size());
+        assertEquals(10, r.size(), r.toString());
 
         List<ArtifactInfo> list = new ArrayList<>(r);
 
@@ -187,7 +187,7 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchGrouped() throws Exception {
+    protected void testSearchGrouped() throws Exception {
         // ----------------------------------------------------------------------------
         //
         // ----------------------------------------------------------------------------
@@ -214,7 +214,7 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchGroupedProblematicNames() throws Exception {
+    protected void testSearchGroupedProblematicNames() throws Exception {
 
         // ----------------------------------------------------------------------------
         // Artifacts with "problematic" names
@@ -236,7 +236,7 @@ public class Nexus13NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testIdentify() throws Exception {
+    protected void testIdentify() throws Exception {
         Collection<ArtifactInfo> ais = nexusIndexer.identify(MAVEN.SHA1, "c8a2ef9d92a4b857eae0f36c2e01481787c5cbf8");
 
         assertEquals(1, ais.size());

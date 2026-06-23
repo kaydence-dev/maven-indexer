@@ -25,13 +25,13 @@ import java.util.List;
 
 import org.apache.lucene.search.Query;
 import org.apache.maven.index.expr.UserInputSearchExpression;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class Mindexer35NexusIndexerTest extends AbstractNexusIndexerTest {
+class Mindexer35NexusIndexerTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/mindexer-35");
 
     @Override
@@ -42,7 +42,7 @@ public class Mindexer35NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchWar() throws Exception {
+    protected void testSearchWar() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.CLASSNAMES, new UserInputSearchExpression("WebappClass"));
 
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(q));

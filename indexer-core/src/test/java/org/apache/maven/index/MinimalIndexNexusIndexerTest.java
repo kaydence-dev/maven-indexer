@@ -21,16 +21,16 @@ package org.apache.maven.index;
 import java.util.Set;
 
 import org.apache.lucene.search.Query;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * @author Jason van Zyl
  * @author Eugene Kuleshov
  */
-public class MinimalIndexNexusIndexerTest extends AbstractRepoNexusIndexerTest {
+class MinimalIndexNexusIndexerTest extends AbstractRepoNexusIndexerTest {
     @Override
     protected void prepareNexusIndexer(NexusIndexer nexusIndexer) throws Exception {
         context = nexusIndexer.addIndexingContext("test-minimal", "test", repo, indexDir, null, null, MIN_CREATORS);
@@ -39,7 +39,7 @@ public class MinimalIndexNexusIndexerTest extends AbstractRepoNexusIndexerTest {
     }
 
     @Test
-    public void testNEXUS2712() throws Exception {
+    protected void testNEXUS2712() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.GROUP_ID, "com.adobe.flexunit", SearchType.EXACT); // WAS SCORED
 
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(q));

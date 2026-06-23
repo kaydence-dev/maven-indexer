@@ -26,11 +26,11 @@ import org.apache.lucene.search.WildcardQuery;
 import org.apache.lucene.store.ByteBuffersDirectory;
 import org.apache.lucene.store.Directory;
 import org.apache.maven.index.context.IndexingContext;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
+class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/repo");
 
     protected Directory secondIndexDir = new ByteBuffersDirectory();
@@ -65,7 +65,7 @@ public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
     // but the two test explicitly testing LIMIT_EXCEEDED were just removed/commented out.
 
     @Test
-    public void testHitLimitNotReachedSingleContext() throws Exception {
+    protected void testHitLimitNotReachedSingleContext() throws Exception {
         WildcardQuery q = new WildcardQuery(new Term(ArtifactInfo.UINFO, "*testng*"));
 
         FlatSearchRequest request = new FlatSearchRequest(q);
@@ -75,12 +75,12 @@ public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
 
         FlatSearchResponse response = nexusIndexer.searchFlat(request);
         Set<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 4, r.size());
-        assertEquals(r.toString(), 4, response.getTotalHitsCount());
+        assertEquals(4, r.size(), r.toString());
+        assertEquals(4, response.getTotalHitsCount(), r.toString());
     }
 
     @Test
-    public void testHitLimitEqualSingleContext() throws Exception {
+    protected void testHitLimitEqualSingleContext() throws Exception {
         WildcardQuery q = new WildcardQuery(new Term(ArtifactInfo.UINFO, "*testng*"));
 
         FlatSearchRequest request = new FlatSearchRequest(q);
@@ -90,8 +90,8 @@ public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
 
         FlatSearchResponse response = nexusIndexer.searchFlat(request);
         Set<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 4, r.size());
-        assertEquals(r.toString(), 4, response.getTotalHitsCount());
+        assertEquals(4, r.size(), r.toString());
+        assertEquals(4, response.getTotalHitsCount(), r.toString());
     }
 
     // See NOTE above
@@ -111,7 +111,7 @@ public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
     // }
 
     @Test
-    public void testHitLimitNotReachedMultipleContexts() throws Exception {
+    protected void testHitLimitNotReachedMultipleContexts() throws Exception {
         WildcardQuery q = new WildcardQuery(new Term(ArtifactInfo.UINFO, "*testng*"));
 
         FlatSearchRequest request = new FlatSearchRequest(q);
@@ -123,12 +123,12 @@ public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
 
         FlatSearchResponse response = nexusIndexer.searchFlat(request);
         Set<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 8, r.size());
-        assertEquals(r.toString(), 8, response.getTotalHitsCount());
+        assertEquals(8, r.size(), r.toString());
+        assertEquals(8, response.getTotalHitsCount(), r.toString());
     }
 
     @Test
-    public void testHitLimitEqualMultipleContexts() throws Exception {
+    protected void testHitLimitEqualMultipleContexts() throws Exception {
         WildcardQuery q = new WildcardQuery(new Term(ArtifactInfo.UINFO, "*testng*"));
 
         FlatSearchRequest request = new FlatSearchRequest(q);
@@ -140,8 +140,8 @@ public class Nexus3177HitLimitChecks extends AbstractNexusIndexerTest {
 
         FlatSearchResponse response = nexusIndexer.searchFlat(request);
         Set<ArtifactInfo> r = response.getResults();
-        assertEquals(r.toString(), 8, r.size());
-        assertEquals(r.toString(), 8, response.getTotalHitsCount());
+        assertEquals(8, r.size(), r.toString());
+        assertEquals(8, response.getTotalHitsCount(), r.toString());
     }
 
     // See NOTE above

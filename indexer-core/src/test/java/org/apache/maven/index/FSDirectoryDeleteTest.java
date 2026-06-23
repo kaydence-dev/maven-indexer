@@ -24,9 +24,11 @@ import org.apache.lucene.search.IndexSearcher;
 import org.apache.lucene.store.Directory;
 import org.apache.lucene.store.FSDirectory;
 import org.apache.maven.index.context.IndexingContext;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-public class FSDirectoryDeleteTest extends AbstractIndexCreatorHelper {
+class FSDirectoryDeleteTest extends AbstractIndexCreatorHelper {
     protected NexusIndexer nexusIndexer;
 
     protected File repo = new File(getBasedir(), "src/test/nexus-13");
@@ -44,6 +46,7 @@ public class FSDirectoryDeleteTest extends AbstractIndexCreatorHelper {
     protected Directory otherIndexDir;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -64,6 +67,7 @@ public class FSDirectoryDeleteTest extends AbstractIndexCreatorHelper {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         super.tearDown();
 
@@ -77,7 +81,7 @@ public class FSDirectoryDeleteTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void testIndexAndDelete() throws Exception {
+    protected void testIndexAndDelete() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         final IndexSearcher otherIndexSearcher = otherContext.acquireIndexSearcher();
 
