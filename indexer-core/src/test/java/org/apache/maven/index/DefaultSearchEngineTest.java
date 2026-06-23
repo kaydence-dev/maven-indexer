@@ -30,16 +30,18 @@ import org.apache.maven.index.context.DefaultIndexingContext;
 import org.apache.maven.index.context.ExistingLuceneIndexMismatchException;
 import org.apache.maven.index.context.IndexCreator;
 import org.apache.maven.index.util.IndexCreatorSorter;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class DefaultSearchEngineTest extends AbstractNexusIndexerTest {
+class DefaultSearchEngineTest extends AbstractNexusIndexerTest {
 
     private static class CountingIndexingContext extends DefaultIndexingContext {
         public int count;
 
-        public CountingIndexingContext(
+        CountingIndexingContext(
                 String id,
                 String repositoryId,
                 File repository,
@@ -90,6 +92,7 @@ public class DefaultSearchEngineTest extends AbstractNexusIndexerTest {
     private SearchEngine searchEngine;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -97,13 +100,14 @@ public class DefaultSearchEngineTest extends AbstractNexusIndexerTest {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         searchEngine = null;
         super.tearDown();
     }
 
     @Test
-    public void testExceptionInArtifactFilter() throws Exception {
+    protected void testExceptionInArtifactFilter() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.GROUP_ID, "com.adobe.flexunit", SearchType.EXACT);
         IteratorSearchRequest request = new IteratorSearchRequest(q);
         request.setArtifactInfoFilter((ctx, ai) -> {

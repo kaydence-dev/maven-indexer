@@ -21,13 +21,13 @@ package org.apache.maven.index;
 import java.io.File;
 import java.util.Collection;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /** http://issues.sonatype.org/browse/NEXUS-3233 */
-public class Nexus3233NexusIndexerTest extends AbstractNexusIndexerTest {
+class Nexus3233NexusIndexerTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/nexus-3233");
 
     @Override
@@ -38,7 +38,7 @@ public class Nexus3233NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testIdentifyPomPackagingArtifacts() throws Exception {
+    protected void testIdentifyPomPackagingArtifacts() throws Exception {
         // POM1
         Collection<ArtifactInfo> ais = nexusIndexer.identify(MAVEN.SHA1, "741ea3998e6db3ce202d8b88aa53889543f050cc");
 

@@ -26,17 +26,19 @@ import org.apache.maven.index.AbstractTestSupport;
 import org.apache.maven.index.ArtifactContext;
 import org.apache.maven.index.ArtifactInfo;
 import org.apache.maven.index.context.IndexCreator;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author juven
  */
-public class MavenPluginArtifactInfoIndexCreatorTest extends AbstractTestSupport {
+class MavenPluginArtifactInfoIndexCreatorTest extends AbstractTestSupport {
     protected IndexCreator indexCreator;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -44,7 +46,7 @@ public class MavenPluginArtifactInfoIndexCreatorTest extends AbstractTestSupport
     }
 
     @Test
-    public void testMavenPluginInfo() throws Exception {
+    protected void testMavenPluginInfo() throws Exception {
         File artifact = new File(
                 getBasedir(),
                 "src/test/repo-creator/org/apache/maven/plugins/maven-dependency-plugin/2.0/maven-dependency-plugin-2.0.jar");

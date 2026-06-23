@@ -28,7 +28,7 @@ import java.util.stream.StreamSupport;
 
 import org.apache.maven.index.reader.Record.EntryKey;
 import org.apache.maven.index.reader.Record.Type;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.apache.maven.index.reader.TestUtils.compactFunction;
 import static org.apache.maven.index.reader.TestUtils.decorate;
@@ -39,9 +39,9 @@ import static org.hamcrest.core.IsEqual.equalTo;
 /**
  * UT for {@link RecordCompactor} and {@link RecordExpander}.
  */
-public class TransformTest extends TestSupport {
+class TransformTest extends TestSupport {
     @Test
-    public void decorateAndTransform() throws IOException {
+    protected void decorateAndTransform() throws IOException {
         final String indexId = "test";
         final Record r1 = new Record(Type.ARTIFACT_ADD, artifactMap("org.apache"));
         final Record r2 = new Record(Type.ARTIFACT_ADD, artifactMap("org.foo"));

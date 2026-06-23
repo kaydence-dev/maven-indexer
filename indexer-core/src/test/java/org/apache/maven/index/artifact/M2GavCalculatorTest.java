@@ -21,15 +21,15 @@ package org.apache.maven.index.artifact;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class M2GavCalculatorTest {
+class M2GavCalculatorTest {
     private M2GavCalculator gavCalculator = new M2GavCalculator();
 
     private SimpleDateFormat formatter = new SimpleDateFormat("yyyyMMdd.HHmmss");
@@ -43,7 +43,7 @@ public class M2GavCalculatorTest {
     }
 
     @Test
-    public void testGav() throws Exception {
+    protected void testGav() throws Exception {
         Gav gav;
         String path;
 
@@ -613,18 +613,18 @@ public class M2GavCalculatorTest {
     }
 
     @Test
-    public void testNegGav() throws Exception {
+    protected void testNegGav() throws Exception {
         Gav gav;
 
         // NEXUS-4132
         gav = gavCalculator.pathToGav(
                 "/com/electrabel/connection-register-ear/1.2-SNAPSHOT/connection-register-ear-1.2-20101214.143755.ear");
-        assertNull("Should fail, since the filename lacks the -BBB build number, hence, is not valid snapshot", gav);
+        assertNull(gav, "Should fail, since the filename lacks the -BBB build number, hence, is not valid snapshot");
         // NEXUS-4132 END
     }
 
     @Test
-    public void testGavExtreme() throws Exception {
+    protected void testGavExtreme() throws Exception {
         Gav gav;
 
         gav = gavCalculator.pathToGav("/");
@@ -665,16 +665,16 @@ public class M2GavCalculatorTest {
     }
 
     @Test
-    public void testIssueNexus57() throws Exception {
+    protected void testIssueNexus57() throws Exception {
         // broken path, baseVersion and version mismatch (2.0-SNAPSHOT vs 2.0-alpha-1...)
         Gav gav = gavCalculator.pathToGav(
                 "/org/apache/maven/plugins/maven-dependency-plugin/2.0-SNAPSHOT/maven-dependency-plugin-2.0-alpha-1-20070109.165112-13.jar");
 
-        assertNull("We expect null since baseVersion and version mismatch in path!", gav);
+        assertNull(gav, "We expect null since baseVersion and version mismatch in path!");
     }
 
     @Test
-    public void testGavExtensionAndClassifier() throws Exception {
+    protected void testGavExtensionAndClassifier() throws Exception {
         Gav gav;
 
         gav = gavCalculator.pathToGav("/org/sonatype/nexus/nexus-webapp/1.0.0-beta-5/nexus-webapp-1.0.0-beta-5.tar.gz");
@@ -734,7 +734,7 @@ public class M2GavCalculatorTest {
     }
 
     @Test
-    public void testGavSnapshotVersion() throws Exception {
+    protected void testGavSnapshotVersion() throws Exception {
         Gav gav;
 
         gav = gavCalculator.pathToGav(
@@ -771,7 +771,7 @@ public class M2GavCalculatorTest {
     }
 
     @Test
-    public void testGavLooseStrictedSnapshot() throws Exception {
+    protected void testGavLooseStrictedSnapshot() throws Exception {
         Gav gav;
 
         gav = gavCalculator.pathToGav("/org/sonatype/nexus-3148/1.0.SNAPSHOT/nexus-3148-1.0.20100111.064938-1.pom");

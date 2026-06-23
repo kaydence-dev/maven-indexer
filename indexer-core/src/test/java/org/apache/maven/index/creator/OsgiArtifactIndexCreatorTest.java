@@ -35,17 +35,18 @@ import org.apache.maven.index.context.IndexCreator;
 import org.apache.maven.index.context.IndexingContext;
 import org.apache.maven.index.expr.StringSearchExpression;
 import org.codehaus.plexus.util.FileUtils;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * @author Olivier Lamy
  */
-public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
+class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     public static final String CORE_4_1_0_SHA256 = "3f71f30d5245ab0c0bcb5261afedbbdcb0549bb36e536345279b616924b0ea4a";
     public static final String CORE_4_1_0_PROVIDED_CAPABILITY =
             "osgi.service;effective:=active;objectClass=\"org.apache.karaf.features.FeaturesService\","
@@ -56,6 +57,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     private NexusIndexer nexusIndexer;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -65,12 +67,12 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testAssertIndexCreatorComponentExists() throws Exception {
+    protected void testAssertIndexCreatorComponentExists() throws Exception {
         assertNotNull(indexCreator);
     }
 
     @Test
-    public void testPopulateArtifactInfo() throws Exception {
+    protected void testPopulateArtifactInfo() throws Exception {
         File artifact = new File(
                 getBasedir(),
                 "src/test/repo-with-osgi/org/apache/karaf/features/org.apache.karaf.features.command/2.2.2/org.apache.karaf.features.command-2.2.2.jar");
@@ -86,11 +88,11 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
 
         indexCreator.populateArtifactInfo(artifactContext);
 
-        assertNotNull("bundleSymbolicName", artifactContext.getArtifactInfo().getBundleSymbolicName());
+        assertNotNull(artifactContext.getArtifactInfo().getBundleSymbolicName(), "bundleSymbolicName");
 
-        assertNotNull("bundleVersion", artifactContext.getArtifactInfo().getBundleVersion());
+        assertNotNull(artifactContext.getArtifactInfo().getBundleVersion(), "bundleVersion");
 
-        assertNotNull("bundleExportPackage", artifactContext.getArtifactInfo().getBundleExportPackage());
+        assertNotNull(artifactContext.getArtifactInfo().getBundleExportPackage(), "bundleExportPackage");
 
         assertEquals(
                 "org.apache.karaf.features.command",
@@ -116,7 +118,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testPopulateFragmentHost() throws Exception {
+    protected void testPopulateFragmentHost() throws Exception {
         File artifact =
                 new File(getBasedir(), "src/test/repo-with-osgi/org/slf4j/slf4j-simple/1.7.7/slf4j-simple-1.7.7.jar");
 
@@ -130,7 +132,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testPopulateCapabilityAndSha256() throws Exception {
+    protected void testPopulateCapabilityAndSha256() throws Exception {
         File artifact = new File(
                 getBasedir(),
                 "src/test/repo-with-osgi/org/apache/karaf/features/org.apache.karaf.features.core/4.1.0/org.apache.karaf.features.core-4.1.0.jar");
@@ -191,7 +193,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testIndexOSGIRepoThenSearch() throws Exception {
+    protected void testIndexOSGIRepoThenSearch() throws Exception {
 
         try {
             indexOSGIRepo();
@@ -228,7 +230,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testIndexOSGIRepoThenSearchWithVersion() throws Exception {
+    protected void testIndexOSGIRepoThenSearchWithVersion() throws Exception {
 
         indexOSGIRepo();
 
@@ -253,7 +255,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testIndexOSGIRepoThenSearchWithSha256() throws Exception {
+    protected void testIndexOSGIRepoThenSearchWithSha256() throws Exception {
 
         indexOSGIRepo();
 
@@ -280,7 +282,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testIndexOSGIRepoThenSearchWithExportPackage() throws Exception {
+    protected void testIndexOSGIRepoThenSearchWithExportPackage() throws Exception {
 
         indexOSGIRepo();
 
@@ -323,7 +325,7 @@ public class OsgiArtifactIndexCreatorTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testIndexOSGIRepoThenSearchWithExportService() throws Exception {
+    protected void testIndexOSGIRepoThenSearchWithExportService() throws Exception {
 
         indexOSGIRepo();
 

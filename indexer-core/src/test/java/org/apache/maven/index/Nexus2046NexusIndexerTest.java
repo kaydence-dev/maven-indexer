@@ -24,12 +24,12 @@ import java.util.Collection;
 import java.util.List;
 
 import org.apache.lucene.search.Query;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class Nexus2046NexusIndexerTest extends AbstractNexusIndexerTest {
+class Nexus2046NexusIndexerTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/nexus-2046");
 
     @Override
@@ -40,7 +40,7 @@ public class Nexus2046NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchFlat() throws Exception {
+    protected void testSearchFlat() throws Exception {
         // Since 4.0 the original query become illegal
         // Query q = nexusIndexer.constructQuery( MAVEN.GROUP_ID, "*", SearchType.SCORED );
         Query q = nexusIndexer.constructQuery(MAVEN.GROUP_ID, "org.maven.ide", SearchType.SCORED);

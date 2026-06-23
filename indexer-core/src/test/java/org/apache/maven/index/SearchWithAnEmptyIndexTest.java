@@ -33,15 +33,16 @@ import org.apache.maven.index.expr.StringSearchExpression;
 import org.apache.maven.index.packer.IndexPacker;
 import org.apache.maven.index.packer.IndexPackingRequest;
 import org.codehaus.plexus.util.FileUtils;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import static org.apache.lucene.search.BooleanClause.*;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author Olivier Lamy
  */
-public class SearchWithAnEmptyIndexTest extends AbstractTestSupport {
+class SearchWithAnEmptyIndexTest extends AbstractTestSupport {
     static final String INDEX_ID1 = "osgi-test1";
     static final String INDEX_ID2 = "empty-repo";
 
@@ -55,6 +56,7 @@ public class SearchWithAnEmptyIndexTest extends AbstractTestSupport {
     protected List<IndexCreator> indexCreators;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -66,7 +68,7 @@ public class SearchWithAnEmptyIndexTest extends AbstractTestSupport {
     }
 
     @Test
-    public void testWithTwoContextWithOneEmptyFirstInContextsListSearchFlat() throws Exception {
+    protected void testWithTwoContextWithOneEmptyFirstInContextsListSearchFlat() throws Exception {
 
         String repoPath = "target/test/empty-repo-for-searchtest";
 
@@ -147,7 +149,7 @@ public class SearchWithAnEmptyIndexTest extends AbstractTestSupport {
      * both repos contains commons-cli so ensure we don't return duplicates
      */
     @Test
-    public void testSearchNoDuplicateArtifactInfo() throws Exception {
+    protected void testSearchNoDuplicateArtifactInfo() throws Exception {
 
         String repoPathIndex = "target/test/repo-for-searchdupe";
 

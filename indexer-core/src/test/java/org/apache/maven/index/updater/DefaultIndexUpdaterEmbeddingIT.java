@@ -34,13 +34,15 @@ import org.apache.maven.index.context.UnsupportedExistingLuceneIndexException;
 import org.apache.maven.index.updater.fixtures.ServerTestFixture;
 import org.codehaus.plexus.util.FileUtils;
 import org.eclipse.sisu.launch.InjectedTest;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
+class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     private String baseUrl;
 
     private ServerTestFixture server;
@@ -49,6 +51,7 @@ public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     private IndexUpdater updater;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
 
         int port;
@@ -64,12 +67,13 @@ public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         server.stop();
     }
 
     @Test
-    public void testBasicIndexRetrieval() throws IOException, UnsupportedExistingLuceneIndexException {
+    protected void testBasicIndexRetrieval() throws IOException, UnsupportedExistingLuceneIndexException {
         File basedir = Files.createTempDirectory("nexus-indexer.").toFile();
         basedir.delete();
         basedir.mkdirs();
@@ -91,7 +95,7 @@ public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     }
 
     @Test
-    public void testIndexTempDirB() throws IOException, UnsupportedExistingLuceneIndexException {
+    protected void testIndexTempDirB() throws IOException, UnsupportedExistingLuceneIndexException {
         File basedir = Files.createTempDirectory("nexus-indexer.").toFile();
         basedir.delete();
         basedir.mkdirs();
@@ -122,7 +126,7 @@ public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     }
 
     @Test
-    public void testBasicHighLatencyIndexRetrieval() throws IOException, UnsupportedExistingLuceneIndexException {
+    protected void testBasicHighLatencyIndexRetrieval() throws IOException, UnsupportedExistingLuceneIndexException {
         File basedir = Files.createTempDirectory("nexus-indexer.").toFile();
 
         try {
@@ -142,7 +146,8 @@ public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     }
 
     @Test
-    public void testIndexRetrieval_InfiniteRedirection() throws IOException, UnsupportedExistingLuceneIndexException {
+    protected void testIndexRetrieval_InfiniteRedirection()
+            throws IOException, UnsupportedExistingLuceneIndexException {
         File basedir = Files.createTempDirectory("nexus-indexer.").toFile();
 
         try {
@@ -167,7 +172,7 @@ public class DefaultIndexUpdaterEmbeddingIT extends InjectedTest {
     }
 
     @Test
-    public void testIndexRetrieval_BadHostname() throws IOException, UnsupportedExistingLuceneIndexException {
+    protected void testIndexRetrieval_BadHostname() throws IOException, UnsupportedExistingLuceneIndexException {
         File basedir = Files.createTempDirectory("nexus-indexer.").toFile();
 
         try {
