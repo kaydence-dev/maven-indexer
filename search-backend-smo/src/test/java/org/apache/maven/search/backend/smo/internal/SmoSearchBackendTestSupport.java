@@ -32,7 +32,7 @@ import org.apache.maven.search.api.request.FieldQuery;
 import org.apache.maven.search.api.request.Query;
 import org.apache.maven.search.backend.smo.SmoSearchBackend;
 import org.apache.maven.search.backend.smo.SmoSearchResponse;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public abstract class SmoSearchBackendTestSupport {
     protected final SmoSearchBackend backend;
@@ -98,7 +98,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void smoke() throws IOException {
+    protected void smoke() throws IOException {
         SearchRequest searchRequest = new SearchRequest(Query.query("smoke"));
         SmoSearchResponse searchResponse = backend.search(searchRequest);
         System.out.println("TOTAL HITS: " + searchResponse.getTotalHits());
@@ -106,7 +106,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void g() throws IOException {
+    protected void g() throws IOException {
         SearchRequest searchRequest =
                 new SearchRequest(FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"));
         SmoSearchResponse searchResponse = backend.search(searchRequest);
@@ -115,7 +115,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void ga() throws IOException {
+    protected void ga() throws IOException {
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
                 FieldQuery.fieldQuery(MAVEN.ARTIFACT_ID, "maven-clean-plugin")));
@@ -125,7 +125,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void gav() throws IOException {
+    protected void gav() throws IOException {
         SearchRequest searchRequest = new SearchRequest(BooleanQuery.and(
                 FieldQuery.fieldQuery(MAVEN.GROUP_ID, "org.apache.maven.plugins"),
                 FieldQuery.fieldQuery(MAVEN.ARTIFACT_ID, "maven-clean-plugin"),
@@ -136,7 +136,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void sha1() throws IOException {
+    protected void sha1() throws IOException {
         SearchRequest searchRequest =
                 new SearchRequest(FieldQuery.fieldQuery(MAVEN.SHA1, "8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12"));
         SmoSearchResponse searchResponse = backend.search(searchRequest);
@@ -145,7 +145,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void cn() throws IOException {
+    protected void cn() throws IOException {
         SearchRequest searchRequest =
                 new SearchRequest(FieldQuery.fieldQuery(MAVEN.CLASS_NAME, "MavenRepositorySystem"));
         SmoSearchResponse searchResponse = backend.search(searchRequest);
@@ -154,7 +154,7 @@ public abstract class SmoSearchBackendTestSupport {
     }
 
     @Test
-    public void fqcn() throws IOException {
+    protected void fqcn() throws IOException {
         SearchRequest searchRequest = new SearchRequest(
                 FieldQuery.fieldQuery(MAVEN.FQ_CLASS_NAME, "org.apache.maven.bridge.MavenRepositorySystem"));
         SmoSearchResponse searchResponse = backend.search(searchRequest);

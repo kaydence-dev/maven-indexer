@@ -24,11 +24,11 @@ import java.io.IOException;
 import org.apache.lucene.search.Query;
 import org.apache.maven.index.expr.SourcedSearchExpression;
 import org.apache.maven.index.search.grouping.GAGrouping;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
+class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "target/repo/mindexer14");
 
     @Override
@@ -53,7 +53,7 @@ public class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testFlatSearchTotalHitsLie1k() throws Exception {
+    protected void testFlatSearchTotalHitsLie1k() throws Exception {
         createDummyAis("org.test", "mindexer14", 1010);
 
         Query query = nexusIndexer.constructQuery(MAVEN.GROUP_ID, new SourcedSearchExpression("org.test"));
@@ -68,7 +68,7 @@ public class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testFlatSearchUnlimited() throws Exception {
+    protected void testFlatSearchUnlimited() throws Exception {
         createDummyAis("org.test", "mindexer14", 1010);
 
         Query query = nexusIndexer.constructQuery(MAVEN.GROUP_ID, new SourcedSearchExpression("org.test"));
@@ -85,7 +85,7 @@ public class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testFlatSearchLimited() throws Exception {
+    protected void testFlatSearchLimited() throws Exception {
         createDummyAis("org.test", "mindexer14", 1010);
 
         Query query = nexusIndexer.constructQuery(MAVEN.GROUP_ID, new SourcedSearchExpression("org.test"));
@@ -103,7 +103,7 @@ public class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testGroupedSearchTotalHitsLie1k() throws Exception {
+    protected void testGroupedSearchTotalHitsLie1k() throws Exception {
         createDummyAis("org.test", "mindexer14", 1010);
 
         Query query = nexusIndexer.constructQuery(MAVEN.GROUP_ID, new SourcedSearchExpression("org.test"));
@@ -122,7 +122,7 @@ public class Mindexer14HitLimitTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testIteratorSearchTotalHitsLie1k() throws Exception {
+    protected void testIteratorSearchTotalHitsLie1k() throws Exception {
         createDummyAis("org.test", "mindexer14", 1010);
 
         Query query = nexusIndexer.constructQuery(MAVEN.GROUP_ID, new SourcedSearchExpression("org.test"));

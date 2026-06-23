@@ -36,11 +36,13 @@ import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.handler.DefaultHandler;
 import org.eclipse.jetty.server.handler.HandlerList;
 import org.eclipse.jetty.server.handler.ResourceHandler;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class DownloadRemoteIndexerManagerTest extends AbstractIndexUpdaterTest {
+class DownloadRemoteIndexerManagerTest extends AbstractIndexUpdaterTest {
     private Server server;
 
     private File fakeCentral;
@@ -48,6 +50,7 @@ public class DownloadRemoteIndexerManagerTest extends AbstractIndexUpdaterTest {
     private IndexingContext centralContext;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -81,6 +84,7 @@ public class DownloadRemoteIndexerManagerTest extends AbstractIndexUpdaterTest {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         server.stop();
 
@@ -90,7 +94,7 @@ public class DownloadRemoteIndexerManagerTest extends AbstractIndexUpdaterTest {
     }
 
     @Test
-    public void testRepoReindex() throws Exception {
+    protected void testRepoReindex() throws Exception {
         IndexUpdateRequest iur;
 
         File index1 = new File(getBasedir(), "src/test/resources/repo-index/index");

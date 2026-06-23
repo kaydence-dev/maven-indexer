@@ -33,12 +33,14 @@ import org.apache.maven.index.packer.IndexPackingRequest;
 import org.apache.maven.index.updater.IndexUpdateRequest;
 import org.apache.maven.index.updater.ResourceFetcher;
 import org.codehaus.plexus.util.FileUtils;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
+class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
     IncrementalHandler handler = null;
 
     NexusIndexer indexer = null;
@@ -50,6 +52,7 @@ public class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
     File repoDir = null;
 
     @Override
+    @BeforeEach
     public void setUp() throws Exception {
         super.setUp();
 
@@ -65,6 +68,7 @@ public class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
     }
 
     @Override
+    @AfterEach
     public void tearDown() throws Exception {
         super.tearDown();
 
@@ -72,7 +76,7 @@ public class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void testUpdateInvalidProperties() throws Exception {
+    protected void testUpdateInvalidProperties() throws Exception {
         final IndexSearcher indexSearcher = context.acquireIndexSearcher();
         try {
             Properties properties = new Properties();
@@ -98,7 +102,7 @@ public class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void testUpdateValid() throws Exception {
+    protected void testUpdateValid() throws Exception {
         Properties properties = new Properties();
 
         properties.setProperty(IndexingContext.INDEX_TIMESTAMP, "19991112182432.432 -0600");
@@ -119,7 +123,7 @@ public class DefaultIncrementalHandlerTest extends AbstractIndexCreatorHelper {
     }
 
     @Test
-    public void testRemoteUpdatesInvalidProperties() throws Exception {
+    protected void testRemoteUpdatesInvalidProperties() throws Exception {
         // just a dummy fetcher, it's not used here anyway
         IndexUpdateRequest request = new IndexUpdateRequest(context, new ResourceFetcher() {
             public InputStream retrieve(String name) throws IOException, FileNotFoundException {

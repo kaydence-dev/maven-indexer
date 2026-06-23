@@ -32,21 +32,21 @@ import org.apache.lucene.index.MultiBits;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.util.Bits;
 import org.apache.maven.index.search.grouping.GAGrouping;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerTest {
 
     protected File repo = new File(getBasedir(), "src/test/repo");
 
     @Test
-    public void testRootGroups() throws Exception {
+    protected void testRootGroups() throws Exception {
         Set<String> rootGroups = context.getRootGroups();
-        assertEquals(rootGroups.toString(), 12, rootGroups.size());
+        assertEquals(12, rootGroups.size(), rootGroups.toString());
 
         assertGroup(1, "com.adobe", context);
         assertGroup(1, "com.adobe.flexunit", context);
@@ -80,7 +80,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     }
 
     @Test
-    public void testSearchFlatPaged() throws Exception {
+    protected void testSearchFlatPaged() throws Exception {
         FlatSearchRequest request =
                 new FlatSearchRequest(nexusIndexer.constructQuery(MAVEN.GROUP_ID, "org", SearchType.SCORED));
 
@@ -92,11 +92,11 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
         FlatSearchResponse response = nexusIndexer.searchFlat(request);
 
-        assertEquals(response.getResults().toString(), 22, response.getTotalHits());
+        assertEquals(22, response.getTotalHits(), response.getResults().toString());
     }
 
     @Test
-    public void testSearchFlat() throws Exception {
+    protected void testSearchFlat() throws Exception {
         Query q = nexusIndexer.constructQuery(MAVEN.GROUP_ID, "qdox", SearchType.SCORED);
 
         FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(q));
@@ -121,7 +121,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     }
 
     @Test
-    public void testSearchGrouped() throws Exception {
+    protected void testSearchGrouped() throws Exception {
         // ----------------------------------------------------------------------------
         //
         // ----------------------------------------------------------------------------
@@ -155,7 +155,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     }
 
     @Test
-    public void testSearchGroupedProblematicNames() throws Exception {
+    protected void testSearchGroupedProblematicNames() throws Exception {
         {
             // "-" in the name
             Query q = nexusIndexer.constructQuery(MAVEN.ARTIFACT_ID, "commons-logg*", SearchType.SCORED);
@@ -166,14 +166,13 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             ArtifactInfoGroup ig = r.values().iterator().next();
 
             assertEquals("commons-logging : commons-logging", ig.getGroupKey());
 
-            assertEquals(
-                    ig.getArtifactInfos().toString(), 13, ig.getArtifactInfos().size());
+            assertEquals(13, ig.getArtifactInfos().size(), ig.getArtifactInfos().toString());
         }
 
         {
@@ -196,14 +195,13 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             ArtifactInfoGroup ig = r.values().iterator().next();
 
             assertEquals("commons-logging : commons-logging", ig.getGroupKey());
 
-            assertEquals(
-                    ig.getArtifactInfos().toString(), 13, ig.getArtifactInfos().size());
+            assertEquals(13, ig.getArtifactInfos().size(), ig.getArtifactInfos().toString());
         }
 
         {
@@ -221,14 +219,13 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             ArtifactInfoGroup ig = r.values().iterator().next();
 
             assertEquals("commons-logging : commons-logging", ig.getGroupKey());
 
-            assertEquals(
-                    ig.getArtifactInfos().toString(), 13, ig.getArtifactInfos().size());
+            assertEquals(13, ig.getArtifactInfos().size(), ig.getArtifactInfos().toString());
         }
 
         {
@@ -241,14 +238,13 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             ArtifactInfoGroup ig = r.values().iterator().next();
 
             assertEquals("commons-logging : commons-logging", ig.getGroupKey());
 
-            assertEquals(
-                    ig.getArtifactInfos().toString(), 13, ig.getArtifactInfos().size());
+            assertEquals(13, ig.getArtifactInfos().size(), ig.getArtifactInfos().toString());
         }
 
         {
@@ -270,14 +266,13 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             ArtifactInfoGroup ig = r.values().iterator().next();
 
             assertEquals("commons-logging : commons-logging", ig.getGroupKey());
 
-            assertEquals(
-                    ig.getArtifactInfos().toString(), 13, ig.getArtifactInfos().size());
+            assertEquals(13, ig.getArtifactInfos().size(), ig.getArtifactInfos().toString());
         }
 
         {
@@ -290,21 +285,19 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 2, r.size());
+            assertEquals(2, r.size(), r.toString());
 
             Iterator<ArtifactInfoGroup> it = r.values().iterator();
 
             ArtifactInfoGroup ig1 = it.next();
             assertEquals("commons-cli : commons-cli", ig1.getGroupKey());
             assertEquals(
-                    ig1.getArtifactInfos().toString(), 2, ig1.getArtifactInfos().size());
+                    2, ig1.getArtifactInfos().size(), ig1.getArtifactInfos().toString());
 
             ArtifactInfoGroup ig2 = it.next();
             assertEquals("commons-logging : commons-logging", ig2.getGroupKey());
             assertEquals(
-                    ig2.getArtifactInfos().toString(),
-                    13,
-                    ig2.getArtifactInfos().size());
+                    13, ig2.getArtifactInfos().size(), ig2.getArtifactInfos().toString());
         }
 
         {
@@ -318,7 +311,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
             // since 4.0 we do handle this
             // assertEquals( r.toString(), 0, r.size() );
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
         }
 
         {
@@ -338,23 +331,23 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
             GroupedSearchResponse response = nexusIndexer.searchGrouped(request);
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 3, r.size());
+            assertEquals(3, r.size(), r.toString());
 
             Iterator<ArtifactInfoGroup> it = r.values().iterator();
 
             ArtifactInfoGroup ig1 = it.next();
             assertEquals(
-                    ig1.getArtifactInfos().toString(), 2, ig1.getArtifactInfos().size());
+                    2, ig1.getArtifactInfos().size(), ig1.getArtifactInfos().toString());
             assertEquals("org.slf4j : jcl104-over-slf4j", ig1.getGroupKey());
 
             ArtifactInfoGroup ig2 = it.next();
             assertEquals(
-                    ig2.getArtifactInfos().toString(), 4, ig2.getArtifactInfos().size());
+                    4, ig2.getArtifactInfos().size(), ig2.getArtifactInfos().toString());
             assertEquals("org.slf4j : slf4j-api", ig2.getGroupKey());
 
             ArtifactInfoGroup ig3 = it.next();
             assertEquals(
-                    ig3.getArtifactInfos().toString(), 4, ig3.getArtifactInfos().size());
+                    4, ig3.getArtifactInfos().size(), ig3.getArtifactInfos().toString());
             assertEquals("org.slf4j : slf4j-log4j12", ig3.getGroupKey());
         }
         {
@@ -366,12 +359,11 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
             GroupedSearchResponse response = nexusIndexer.searchGrouped(request);
             Map<String, ArtifactInfoGroup> r = response.getResults();
 
-            assertEquals(r.toString(), 1, r.size());
+            assertEquals(1, r.size(), r.toString());
 
             ArtifactInfoGroup ig = r.values().iterator().next();
 
-            assertEquals(
-                    ig.getArtifactInfos().toString(), 2, ig.getArtifactInfos().size());
+            assertEquals(2, ig.getArtifactInfos().size(), ig.getArtifactInfos().toString());
 
             assertEquals("org.slf4j : jcl104-over-slf4j", ig.getGroupKey());
         }
@@ -386,7 +378,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     // }
 
     @Test
-    public void testIdentify() throws Exception {
+    protected void testIdentify() throws Exception {
         Collection<ArtifactInfo> ais = nexusIndexer.identify(MAVEN.SHA1, "4d2db265eddf1576cb9d896abc90c7ba46b48d87");
 
         assertEquals(1, ais.size());
@@ -411,7 +403,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
         ai = ais.iterator().next();
 
-        assertNotNull("Can't identify qdox-1.5.jar", ai);
+        assertNotNull(ai, "Can't identify qdox-1.5.jar");
 
         assertEquals("qdox", ai.getGroupId());
 
@@ -475,7 +467,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     //    }
 
     @Test
-    public void testPurge() throws Exception {
+    protected void testPurge() throws Exception {
         // we have 14 artifact for this search
         Query q = nexusIndexer.constructQuery(MAVEN.GROUP_ID, "org", SearchType.SCORED);
         FlatSearchRequest request = new FlatSearchRequest(q);
@@ -507,7 +499,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     }
 
     @Test
-    public void testPackaging() throws Exception {
+    protected void testPackaging() throws Exception {
         IndexReader reader = context.acquireIndexSearcher().getIndexReader();
 
         Bits liveDocs = MultiBits.getLiveDocs(reader);
@@ -519,7 +511,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
 
                 if (uinfo != null) {
                     String info = document.get(ArtifactInfo.INFO);
-                    assertFalse("Bad:" + info, info.startsWith("null"));
+                    assertFalse(info.startsWith("null"), "Bad:" + info);
                 }
             }
         }
@@ -532,7 +524,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
         {
             Query query = nexusIndexer.constructQuery(MAVEN.PACKAGING, "tar.gz", SearchType.EXACT);
             FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(query));
-            assertEquals(response.getResults().toString(), 1, response.getTotalHits());
+            assertEquals(1, response.getTotalHits(), response.getResults().toString());
 
             ArtifactInfo ai = response.getResults().iterator().next();
             assertEquals("tar.gz", ai.getPackaging());
@@ -541,7 +533,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
         {
             Query query = nexusIndexer.constructQuery(MAVEN.PACKAGING, "zip", SearchType.EXACT);
             FlatSearchResponse response = nexusIndexer.searchFlat(new FlatSearchRequest(query));
-            assertEquals(response.getResults().toString(), 1, response.getTotalHits());
+            assertEquals(1, response.getTotalHits(), response.getResults().toString());
 
             ArtifactInfo ai = response.getResults().iterator().next();
             assertEquals("zip", ai.getPackaging());
@@ -550,7 +542,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
     }
 
     @Test
-    public void testPrefixWildcard() throws Exception {
+    protected void testPrefixWildcard() throws Exception {
         // see https://issues.apache.org/jira/browse/MINDEXER-108
         IteratorSearchRequest request =
                 new IteratorSearchRequest(nexusIndexer.constructQuery(MAVEN.GROUP_ID, "*.forge", SearchType.EXACT));
@@ -560,7 +552,7 @@ public abstract class AbstractRepoNexusIndexerTest extends AbstractNexusIndexerT
         // org.terracotta.forge:archetype-parent:1.0.1
 
         try (IteratorSearchResponse response = nexusIndexer.searchIterator(request)) {
-            assertEquals(response.getResults().toString(), 2, response.getTotalHitsCount());
+            assertEquals(2, response.getTotalHitsCount(), response.getResults().toString());
 
             for (ArtifactInfo ai : response) {
                 assertEquals(ai.getGroupId(), "org.terracotta.forge");

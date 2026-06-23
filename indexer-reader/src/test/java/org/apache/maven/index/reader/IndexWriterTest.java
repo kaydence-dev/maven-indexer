@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.stream.StreamSupport;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import static org.apache.maven.index.reader.TestUtils.expandFunction;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -31,9 +31,9 @@ import static org.hamcrest.core.IsEqual.equalTo;
 /**
  * UT for {@link IndexWriter}
  */
-public class IndexWriterTest extends TestSupport {
+class IndexWriterTest extends TestSupport {
     @Test
-    public void roundtrip() throws IOException {
+    protected void roundtrip() throws IOException {
         try (WritableResourceHandler writableResourceHandler = createWritableResourceHandler()) {
             try (IndexReader indexReader = new IndexReader(null, testResourceHandler("simple"));
                     IndexWriter indexWriter =

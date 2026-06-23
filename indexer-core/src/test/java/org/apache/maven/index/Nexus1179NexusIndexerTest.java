@@ -24,12 +24,12 @@ import java.util.Collection;
 import java.util.List;
 
 import org.apache.lucene.search.Query;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
-public class Nexus1179NexusIndexerTest extends AbstractNexusIndexerTest {
+class Nexus1179NexusIndexerTest extends AbstractNexusIndexerTest {
     protected File repo = new File(getBasedir(), "src/test/nexus-1179");
 
     @Override
@@ -40,7 +40,7 @@ public class Nexus1179NexusIndexerTest extends AbstractNexusIndexerTest {
     }
 
     @Test
-    public void testSearchFlat() throws Exception {
+    protected void testSearchFlat() throws Exception {
         // Since 4.0 this query become illegal
         // This test only performs search and expects to have all the "problematic" ones found too, to prove
         // they are indexed

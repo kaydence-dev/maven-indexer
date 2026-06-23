@@ -28,8 +28,8 @@ import java.util.Map;
 import java.util.stream.StreamSupport;
 
 import org.apache.maven.index.reader.Record.Type;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import static org.apache.maven.index.reader.TestUtils.expandFunction;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -40,9 +40,9 @@ import static org.hamcrest.core.IsNull.nullValue;
 /**
  * UT for {@link IndexReader}
  */
-public class IndexReaderTest extends TestSupport {
+class IndexReaderTest extends TestSupport {
     @Test
-    public void simple() throws IOException {
+    protected void simple() throws IOException {
         try (IndexReader indexReader = new IndexReader(null, testResourceHandler("simple"))) {
             assertThat(indexReader.getIndexId(), equalTo("apache-snapshots-local"));
             assertThat(indexReader.getPublishedTimestamp().getTime(), equalTo(1243533418015L));
@@ -68,7 +68,7 @@ public class IndexReaderTest extends TestSupport {
     }
 
     @Test
-    public void simpleWithLocal() throws IOException {
+    protected void simpleWithLocal() throws IOException {
         try (WritableResourceHandler writableResourceHandler = createWritableResourceHandler()) {
             try (IndexReader indexReader = new IndexReader(writableResourceHandler, testResourceHandler("simple"))) {
                 assertThat(indexReader.getIndexId(), equalTo("apache-snapshots-local"));
@@ -102,7 +102,7 @@ public class IndexReaderTest extends TestSupport {
     }
 
     @Test
-    public void roundtrip() throws IOException {
+    protected void roundtrip() throws IOException {
         try (WritableResourceHandler writableResourceHandler = createWritableResourceHandler()) {
             Date published;
             IndexWriter iw; // TODO: fix this, IW close will set timestamp but ref to it is lost from try-with-res
@@ -149,8 +149,8 @@ public class IndexReaderTest extends TestSupport {
      * IP address being banned. You were warned!
      */
     @Test
-    @Ignore("For eyes only")
-    public void central() throws Exception {
+    @Disabled("For eyes only")
+    protected void central() throws Exception {
         // local index location, against which we perform incremental updates
         final Path indexDir = createTempDirectory();
         // cache of remote, to not rely on HTTP transport possible failures, or, to detect them early
